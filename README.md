@@ -19,3 +19,13 @@ Everything degrades: with JavaScript off the pages still read correctly, and
 `scripts/check_links.py` verifies every internal `href` and `src` against the
 filesystem, so a rename cannot silently break the site.
 
+## Features
+
+- **Semantic HTML** — one `<h1>` per page, landmark elements, `<time>` for dates, skip-to-content link.
+- **Dark mode** — follows `prefers-color-scheme` and can be overridden by a toggle that persists in `localStorage`.
+- **Filterable project index** — tag chips plus free-text search, state mirrored into the URL (`?tag=python&q=queue`).
+- **Reveal animations** — `IntersectionObserver` only, disabled entirely under `prefers-reduced-motion`.
+- **Visible focus** — 2px `:focus-visible` outline on every interactive element, 68ch measure for prose.
+- **Link checker** — Python standard library crawler; exits non-zero when something is missing.
+- **No build, no watcher, no `node_modules`** — edit a file, refresh the browser.
+
