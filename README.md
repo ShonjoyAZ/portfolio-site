@@ -50,3 +50,47 @@ portfolio-site/
 └── README.md
 ```
 
+## Preview
+
+```bash
+cd portfolio-site
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000/>. Any static server works; opening
+`index.html` directly from the filesystem mostly works too, but the URL state in
+`projects.html` needs a server to behave.
+
+Check the links, including fragments such as `index.html#about`:
+
+```bash
+python3 scripts/check_links.py
+```
+
+```
+files scanned:    2
+links found:      37
+internal checked: 26
+external skipped: 11
+broken:           0
+
+result: OK — no broken internal links
+```
+
+Add `--verbose` for a per-file breakdown, or `--root DIR` to check a different
+copy of the site. A broken link looks like this and exits with status 1:
+
+```
+broken: index.html:44 <a href="missing-page.html"> -> missing file: missing-page.html
+broken: index.html:45 <a href="#no-such-anchor"> -> missing anchor #no-such-anchor in index.html
+
+result: FAIL
+```
+
+JavaScript syntax can be checked without a browser:
+
+```bash
+node --check assets/js/main.js
+node --check assets/js/projects.js
+```
+
