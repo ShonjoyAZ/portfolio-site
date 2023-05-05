@@ -29,3 +29,24 @@ filesystem, so a rename cannot silently break the site.
 - **Link checker** — Python standard library crawler; exits non-zero when something is missing.
 - **No build, no watcher, no `node_modules`** — edit a file, refresh the browser.
 
+## Structure
+
+```
+portfolio-site/
+├── index.html              # hero, about, featured work, skills, timeline, contact
+├── projects.html           # filterable project index
+├── assets/
+│   ├── css/
+│   │   └── main.css        # tokens, dark mode, responsive grid, typography
+│   ├── js/
+│   │   ├── main.js         # theme, mobile nav, reveal, active nav
+│   │   └── projects.js     # the project array + render/filter logic
+│   └── img/
+│       └── logo.svg        # placeholder monogram, drawn by hand
+├── scripts/
+│   └── check_links.py      # internal link and anchor checker
+├── CHANGELOG.md
+├── LICENSE
+└── README.md
+```
+
