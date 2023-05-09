@@ -138,3 +138,6 @@ JavaScript.
   on `<html>`), so no content can be lost without JS.
 - Icons and decorative images use empty `alt` text or `aria-hidden`.
 
+## License
+
+MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Shonjoy.
