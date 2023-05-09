@@ -122,3 +122,19 @@ The three featured cards on `index.html` are written in HTML on purpose: the
 landing page should render its most important content without executing
 JavaScript.
 
+## Accessibility notes
+
+- A skip link is the first focusable element on both pages.
+- Colour tokens are defined once and switched by `prefers-color-scheme` or the
+  toggle; text/background pairs stay above a 4.5:1 contrast ratio in both themes.
+- Focus rings are never removed: `:focus-visible` gets a 2px accent outline with
+  a 2px offset.
+- The mobile menu button exposes `aria-expanded` and closes on `Escape`, on link
+  navigation and when the viewport widens.
+- Filter results are announced through a `role="status"` element with
+  `aria-live="polite"`.
+- Animations and smooth scrolling are disabled under `prefers-reduced-motion`,
+  and `.reveal` elements are only hidden when JavaScript is present (`.js` class
+  on `<html>`), so no content can be lost without JS.
+- Icons and decorative images use empty `alt` text or `aria-hidden`.
+
