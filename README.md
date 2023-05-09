@@ -94,3 +94,31 @@ node --check assets/js/main.js
 node --check assets/js/projects.js
 ```
 
+## Editing the project list
+
+Everything on `projects.html` comes from the `PROJECTS` array at the top of
+`assets/js/projects.js`. Add an object and the grid, the tag chips and the
+counts update themselves:
+
+```js
+{
+  title: "taskapi",
+  description: "Tail-and-forward log shipper with bounded memory.",
+  tags: ["python", "streaming", "cli"],
+  repo: "https://github.com/ShonjoyAZ/taskapi",
+  demo: "",              // or a live URL
+  year: 2025
+}
+```
+
+Rules the file relies on:
+
+- `tags` are lowercase; the chips are generated from the union of all tags.
+- `repo` is required, `demo` may be an empty string.
+- `year` is a number and is used to sort newest first.
+- Descriptions are plain text, not HTML — they are inserted with `textContent`.
+
+The three featured cards on `index.html` are written in HTML on purpose: the
+landing page should render its most important content without executing
+JavaScript.
+
