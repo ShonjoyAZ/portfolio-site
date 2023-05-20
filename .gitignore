@@ -1,0 +1,16 @@
+# editor and OS noise
+*~
+*.swp
+.DS_Store
+.idea/
+.vscode/
+
+# local preview and tooling artefacts
+.cache/
+*.log
+__pycache__/
+*.py[cod]
+
+# never commit local overrides
+*.local
+.env
