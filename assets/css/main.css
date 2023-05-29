@@ -5,3 +5,83 @@
              cards · filters · timeline · footer · utilities · motion
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* type scale, fluid between 320px and 1200px viewports */
+  --step--1: clamp(0.83rem, 0.80rem + 0.15vw, 0.90rem);
+  --step-0: clamp(1.00rem, 0.96rem + 0.20vw, 1.10rem);
+  --step-1: clamp(1.20rem, 1.13rem + 0.35vw, 1.40rem);
+  --step-2: clamp(1.45rem, 1.33rem + 0.60vw, 1.85rem);
+  --step-3: clamp(1.75rem, 1.50rem + 1.25vw, 2.60rem);
+  --step-4: clamp(2.20rem, 1.70rem + 2.50vw, 4.00rem);
+
+  --space-1: 0.35rem;
+  --space-2: 0.6rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.25rem;
+  --space-6: 3.5rem;
+  --space-7: 5rem;
+
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 18px;
+
+  --content-width: 72rem;
+  --measure: 68ch;
+
+  /* light theme */
+  --bg: #fbfbfd;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f1f3f8;
+  --text: #14181f;
+  --text-muted: #525b6b;
+  --border: #dfe3ec;
+  --border-strong: #c4cbd9;
+  --accent: #0b6bcb;
+  --accent-soft: #e3efff;
+  --accent-contrast: #ffffff;
+  --shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 8px 24px -12px rgb(16 24 40 / 18%);
+  --focus: #0b6bcb;
+  --code-bg: #eef1f7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0d12;
+    --bg-elevated: #12161f;
+    --bg-subtle: #161b26;
+    --text: #e7eaf2;
+    --text-muted: #9aa4b8;
+    --border: #232a38;
+    --border-strong: #33405a;
+    --accent: #6cb6ff;
+    --accent-soft: #16273c;
+    --accent-contrast: #06111f;
+    --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 16px 32px -20px rgb(0 0 0 / 70%);
+    --focus: #8cc8ff;
+    --code-bg: #1a2130;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0d12;
+  --bg-elevated: #12161f;
+  --bg-subtle: #161b26;
+  --text: #e7eaf2;
+  --text-muted: #9aa4b8;
+  --border: #232a38;
+  --border-strong: #33405a;
+  --accent: #6cb6ff;
+  --accent-soft: #16273c;
+  --accent-contrast: #06111f;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 16px 32px -20px rgb(0 0 0 / 70%);
+  --focus: #8cc8ff;
+  --code-bg: #1a2130;
+}
+
