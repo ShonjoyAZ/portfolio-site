@@ -398,3 +398,30 @@ code {
   font-size: var(--step--1);
 }
 
+/* --------------------------------------------------------------------------
+   7. Buttons
+   -------------------------------------------------------------------------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  filter: brightness(1.06);
+  text-decoration: none;
+}
+
+.button-ghost {
+  background-color: transparent;
+  color: var(--accent);
+}
+
