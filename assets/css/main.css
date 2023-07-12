@@ -756,3 +756,23 @@ code {
   border-radius: var(--radius-sm);
 }
 
+/* --------------------------------------------------------------------------
+   14. Motion
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* Only hide elements before the observer marks them when JS is available. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 320ms ease-out, transform 320ms ease-out;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
