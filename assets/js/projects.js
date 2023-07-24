@@ -99,3 +99,198 @@ const PROJECTS = [
  * Render the project grid and wire up the tag and text filters.
  * Everything is optional: if the page has no grid, this does nothing.
  */
+function initProjectList() {
+  const grid = document.querySelector("[data-project-grid]");
+  if (!grid) {
+    return;
+  }
+
+  const chipRow = document.querySelector("[data-filter-tags]");
+  const queryInput = document.querySelector("[data-filter-query]");
+  const countNode = document.querySelector("[data-result-count]");
+  const form = document.querySelector("[data-filter-form]");
+
+  const projects = PROJECTS
+    .slice()
+    .sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+
+  const allTags = Array.from(
+    projects.reduce((set, project) => {
+      project.tags.forEach((tag) => set.add(tag));
+      return set;
+    }, new Set())
+  ).sort();
+
+  const state = { tag: "all", query: "" };
+  readStateFromUrl();
+
+  const chips = buildChips();
+
+  function buildChips() {
+    if (!chipRow) {
+      return new Map();
+    }
+
+    const map = new Map();
+    const makeChip = (label, value) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "chip";
+      button.dataset.tag = value;
+      button.setAttribute("aria-pressed", value === state.tag ? "true" : "false");
+      button.textContent = label;
+      button.addEventListener("click", () => {
+        state.tag = value;
+        chips.forEach((chip, key) => {
+          chip.setAttribute("aria-pressed", key === value ? "true" : "false");
+        });
+        writeStateToUrl();
+        render();
+      });
+      chipRow.appendChild(button);
+      map.set(value, button);
+      return button;
+    };
+
+    makeChip("All", "all");
+    allTags.forEach((tag) => makeChip(tag, tag));
+    return map;
+  }
+
+  function matches(project) {
+    const tagOk = state.tag === "all" || project.tags.includes(state.tag);
+    if (!tagOk) {
+      return false;
+    }
+    if (!state.query) {
+      return true;
+    }
+    const haystack = `${project.title} ${project.description} ${project.tags.join(" ")}`.toLowerCase();
+    return state.query
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean)
+      .every((word) => haystack.includes(word));
+  }
+
+  function card(project) {
+    const item = document.createElement("li");
+    item.className = "card reveal";
+
+    const heading = document.createElement("h3");
+    heading.className = "card-title";
+    const link = document.createElement("a");
+    link.href = project.repo;
+    link.rel = "noopener";
+    link.textContent = project.title;
+    heading.appendChild(link);
+
+    const meta = document.createElement("p");
+    meta.className = "card-meta";
+    const year = document.createElement("span");
+    year.className = "year";
+    year.textContent = String(project.year);
+    meta.append(year, " · ", project.tags[0] || "project");
+
+    const text = document.createElement("p");
+    text.className = "card-text";
+    text.textContent = project.description;
+
+    const tags = document.createElement("ul");
+    tags.className = "tag-list";
+    tags.setAttribute("role", "list");
+    project.tags.forEach((tag) => {
+      const tagItem = document.createElement("li");
+      tagItem.textContent = tag;
+      tags.appendChild(tagItem);
+    });
+
+    const links = document.createElement("p");
+    links.className = "card-links";
+    const repoLink = document.createElement("a");
+    repoLink.href = project.repo;
+    repoLink.rel = "noopener";
+    repoLink.textContent = "Source";
+    links.appendChild(repoLink);
+    if (project.demo) {
+      const demoLink = document.createElement("a");
+      demoLink.href = project.demo;
+      demoLink.rel = "noopener";
+      demoLink.textContent = "Live demo";
+      links.appendChild(demoLink);
+    }
+
+    item.append(heading, meta, text, tags, links);
+    return item;
+  }
+
+  function render() {
+    const visible = projects.filter(matches);
+    grid.replaceChildren(...visible.map(card));
+
+    if (visible.length === 0) {
+      const empty = document.createElement("li");
+      empty.className = "empty-state";
+      empty.textContent = "No project matches that filter. Try clearing the search box.";
+      grid.appendChild(empty);
+    }
+
+    if (countNode) {
+      const label = visible.length === 1 ? "project" : "projects";
+      const scope = state.tag === "all" ? "" : ` tagged “${state.tag}”`;
+      countNode.textContent = `Showing ${visible.length} of ${projects.length} ${label}${scope}.`;
+    }
+
+    document.dispatchEvent(
+      new CustomEvent("projects:rendered", { detail: { count: visible.length } })
+    );
+  }
+
+  function readStateFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const tag = params.get("tag");
+    const query = params.get("q");
+    if (tag && (tag === "all" || allTags.includes(tag))) {
+      state.tag = tag;
+    }
+    if (query) {
+      state.query = query;
+      if (queryInput) {
+        queryInput.value = query;
+      }
+    }
+  }
+
+  function writeStateToUrl() {
+    const params = new URLSearchParams();
+    if (state.tag !== "all") {
+      params.set("tag", state.tag);
+    }
+    if (state.query) {
+      params.set("q", state.query);
+    }
+    const search = params.toString();
+    const url = `${window.location.pathname}${search ? `?${search}` : ""}`;
+    window.history.replaceState(null, "", url);
+  }
+
+  if (queryInput) {
+    queryInput.addEventListener("input", (event) => {
+      state.query = event.target.value.trim();
+      writeStateToUrl();
+      render();
+    });
+  }
+
+  if (form) {
+    form.addEventListener("submit", (event) => event.preventDefault());
+  }
+
+  render();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initProjectList);
+} else {
+  initProjectList();
+}
