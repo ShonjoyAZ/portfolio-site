@@ -65,3 +65,35 @@
       </div>
     </section>
 
+    <section class="section" aria-labelledby="filter-title">
+      <div class="wrap">
+        <h2 id="filter-title" class="visually-hidden">Filter projects</h2>
+
+        <form class="filter-bar" role="search" data-filter-form>
+          <label class="filter-search">
+            <span>Search</span>
+            <input type="search" name="query" placeholder="name or description" data-filter-query autocomplete="off">
+          </label>
+
+          <div class="filter-tags">
+            <span class="filter-tags-label" id="tag-label">Tags</span>
+            <div class="chip-row" role="group" aria-labelledby="tag-label" data-filter-tags>
+              <!-- buttons are injected from the data, with "All" added first -->
+            </div>
+          </div>
+        </form>
+
+        <p class="result-count" role="status" aria-live="polite" data-result-count>Loading projects…</p>
+
+        <noscript>
+          <p class="notice">
+            The filterable list needs JavaScript. Every project is also listed in the
+            <a href="https://github.com/ShonjoyAZ?tab=repositories" rel="noopener">GitHub repositories list</a>.
+          </p>
+        </noscript>
+
+        <ul class="card-grid project-grid" role="list" data-project-grid>
+          <!-- cards are rendered by assets/js/projects.js -->
+        </ul>
+      </div>
+    </section>
