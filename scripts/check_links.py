@@ -83,3 +83,12 @@ class Link:
         return f"{relative}:{self.line} <{self.tag} {self.attribute}=\"{self.value}\">"
 
 
+@dataclass
+class Document:
+    """A parsed HTML file: its links and the anchors it defines."""
+
+    path: Path
+    links: list[Link] = field(default_factory=list)
+    anchors: set[str] = field(default_factory=set)
+
+
