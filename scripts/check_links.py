@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Verify every internal href and src in a static site that lives on disk.
+
+Walks the HTML files under the project root, extracts ``href`` and ``src``
+attributes, and checks three things:
+
+1. a relative target (``assets/css/main.css``, ``projects.html``) exists;
+2. a directory target resolves to an ``index.html`` inside it;
+3. a fragment (``#about``, ``projects.html#top``) matches an ``id`` or
+   ``name`` in the target document.
+
+External URLs (``http:``, ``//host/path``, ``mailto:``, ``data:`` and friends)
+are counted and skipped: this tool never touches the network.
+
+Usage:
+    python3 scripts/check_links.py [--root DIR] [--verbose]
+
+Exit status: 0 when every internal link resolves, 1 when at least one is broken,
+2 on bad usage.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from dataclasses import dataclass, field
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+# Attributes that point at something the browser will fetch or navigate to.
+LINK_ATTRIBUTES: dict[str, tuple[str, ...]] = {
+    "a": ("href",),
+    "area": ("href",),
+    "link": ("href",),
+    "script": ("src",),
+    "img": ("src",),
+    "source": ("src",),
+    "video": ("src", "poster"),
+    "audio": ("src",),
+    "track": ("src",),
+    "iframe": ("src",),
+    "embed": ("src",),
+    "object": ("data",),
+}
+
+# URL schemes that are resolved by something other than this site's files.
+EXTERNAL_SCHEMES = {
+    "http",
+    "https",
+    "ftp",
+    "ftps",
+    "mailto",
+    "tel",
+    "sms",
+    "data",
+    "javascript",
+    "blob",
+    "irc",
+    "news",
+    "magnet",
+    "ws",
+    "wss",
+}
+
+SKIPPED_DIRECTORIES = {".git", "node_modules", "__pycache__", ".venv", "venv"}
+
+
