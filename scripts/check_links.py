@@ -68,3 +68,18 @@ EXTERNAL_SCHEMES = {
 SKIPPED_DIRECTORIES = {".git", "node_modules", "__pycache__", ".venv", "venv"}
 
 
+@dataclass(frozen=True)
+class Link:
+    """One link found in one document."""
+
+    source: Path
+    line: int
+    tag: str
+    attribute: str
+    value: str
+
+    def describe(self) -> str:
+        relative = self.source.name
+        return f"{relative}:{self.line} <{self.tag} {self.attribute}=\"{self.value}\">"
+
+
