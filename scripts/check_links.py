@@ -92,3 +92,37 @@ class Document:
     anchors: set[str] = field(default_factory=set)
 
 
+class LinkCollector(HTMLParser):
+    """Collects link attributes and anchor ids from one HTML document."""
+
+    def __init__(self, path: Path) -> None:
+        super().__init__(convert_charrefs=True)
+        self.document = Document(path=path)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        line = self.getpos()[0]
+        attributes = dict(attrs)
+
+        identifier = attributes.get("id")
+        if identifier:
+            self.document.anchors.add(identifier)
+        if tag == "a" and attributes.get("name"):
+            self.document.anchors.add(attributes["name"] or "")
+
+        for attribute in LINK_ATTRIBUTES.get(tag, ()):
+            value = attributes.get(attribute)
+            if value:
+                self.document.links.append(
+                    Link(
+                        source=self.document.path,
+                        line=line,
+                        tag=tag,
+                        attribute=attribute,
+                        value=value.strip(),
+                    )
+                )
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+
+
