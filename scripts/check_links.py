@@ -135,3 +135,10 @@ def find_html_files(root: Path) -> list[Path]:
     )
 
 
+def parse_document(path: Path) -> Document:
+    parser = LinkCollector(path)
+    parser.feed(path.read_text(encoding="utf-8", errors="replace"))
+    parser.close()
+    return parser.document
+
+
