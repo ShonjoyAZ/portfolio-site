@@ -142,3 +142,15 @@ def parse_document(path: Path) -> Document:
     return parser.document
 
 
+def classify(value: str) -> str:
+    """Return 'skip' for external/empty links, otherwise 'local'."""
+    if not value or value.startswith("//"):
+        return "skip"
+    scheme = urlsplit(value).scheme.lower()
+    if scheme and scheme in EXTERNAL_SCHEMES:
+        return "skip"
+    if scheme and scheme not in {"", "file"}:
+        return "skip"
+    return "local"
+
+
