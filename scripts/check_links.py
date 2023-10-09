@@ -126,3 +126,12 @@ class LinkCollector(HTMLParser):
         self.handle_starttag(tag, attrs)
 
 
+def find_html_files(root: Path) -> list[Path]:
+    """Every .html file under *root*, in a stable order, minus build noise."""
+    return sorted(
+        path
+        for path in root.rglob("*.html")
+        if not any(part in SKIPPED_DIRECTORIES for part in path.relative_to(root).parts)
+    )
+
+
