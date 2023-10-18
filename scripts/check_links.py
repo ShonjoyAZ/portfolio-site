@@ -154,3 +154,22 @@ def classify(value: str) -> str:
     return "local"
 
 
+def resolve_target(source: Path, value: str) -> tuple[Path, str]:
+    """Turn a local link value into a path on disk plus the fragment to check."""
+    split = urlsplit(value)
+    path_part = unquote(split.path)
+    fragment = split.fragment
+
+    if not path_part:
+        return source, fragment
+
+    candidate = (source.parent / path_part).resolve()
+
+    if path_part.endswith("/"):
+        candidate = candidate / "index.html"
+    elif candidate.is_dir():
+        candidate = candidate / "index.html"
+
+    return candidate, fragment
+
+
