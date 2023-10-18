@@ -205,3 +205,11 @@ def check_document(
     return broken
 
 
+def display_path(path: Path, root: Path) -> str:
+    """Path relative to the project root when possible, else the absolute path."""
+    try:
+        return str(path.relative_to(root))
+    except ValueError:
+        return str(path)
+
+
