@@ -173,3 +173,35 @@ def resolve_target(source: Path, value: str) -> tuple[Path, str]:
     return candidate, fragment
 
 
+def check_document(
+    document: Document, anchors_cache: dict[Path, set[str]], root: Path
+) -> list[tuple[Link, str]]:
+    """Return a list of ``(link, reason)`` for every broken link in *document*."""
+    broken: list[tuple[Link, str]] = []
+
+    for link in document.links:
+        if classify(link.value) == "skip":
+            continue
+
+        target, fragment = resolve_target(document.path, link.value)
+
+        if not target.exists():
+            broken.append((link, f"missing file: {display_path(target, root)}"))
+            continue
+
+        if not fragment:
+            continue
+
+        if target.suffix.lower() not in {".html", ".htm"}:
+            continue
+
+        if target not in anchors_cache:
+            anchors_cache[target] = parse_document(target).anchors
+        if fragment not in anchors_cache[target]:
+            broken.append(
+                (link, f"missing anchor #{fragment} in {display_path(target, root)}")
+            )
+
+    return broken
+
+
