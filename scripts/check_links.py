@@ -213,3 +213,74 @@ def display_path(path: Path, root: Path) -> str:
         return str(path)
 
 
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="check_links.py",
+        description="Check that every internal href/src in a static site exists on disk.",
+    )
+    parser.add_argument(
+        "--root",
+        default=str(PROJECT_ROOT),
+        help="project root to crawl (default: the repository containing this script)",
+    )
+    parser.add_argument(
+        "--verbose",
+        action="store_true",
+        help="also print every link that was checked successfully",
+    )
+    args = parser.parse_args(argv)
+
+    root = Path(args.root).resolve()
+    if not root.is_dir():
+        print(f"check_links.py: error: not a directory: {root}", file=sys.stderr)
+        return 2
+
+    html_files = find_html_files(root)
+    if not html_files:
+        print(f"check_links.py: error: no .html files under {root}", file=sys.stderr)
+        return 2
+
+    documents = [parse_document(path) for path in html_files]
+    anchors_cache: dict[Path, set[str]] = {doc.path: doc.anchors for doc in documents}
+
+    total_links = 0
+    external_links = 0
+    internal_links = 0
+    broken: list[tuple[Link, str]] = []
+
+    for document in documents:
+        for link in document.links:
+            total_links += 1
+            if classify(link.value) == "skip":
+                external_links += 1
+            else:
+                internal_links += 1
+
+        document_broken = check_document(document, anchors_cache, root)
+        broken.extend(document_broken)
+
+        if args.verbose:
+            status = "broken" if document_broken else "ok"
+            print(
+                f"  {display_path(document.path, root)}: "
+                f"{len(document.links)} link(s), {status}"
+            )
+
+    for link, reason in broken:
+        print(f"broken: {link.describe()} -> {reason}")
+
+    print()
+    print(f"files scanned:    {len(documents)}")
+    print(f"links found:      {total_links}")
+    print(f"internal checked: {internal_links}")
+    print(f"external skipped: {external_links}")
+    print(f"broken:           {len(broken)}")
+
+    if broken:
+        print("\nresult: FAIL")
+        return 1
+
+    print("\nresult: OK — no broken internal links")
+    return 0
+
+
