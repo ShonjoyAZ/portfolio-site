@@ -1,6 +1,6 @@
 # portfolio-site
 
-A fast, dependency-free personal site: hand-written HTML, one CSS file and two small scripts — no framework, no build step, no network calls.
+A fast, dependency-free personal site: hand-written HTML, one CSS file and two small scripts - no framework, no build step, no network calls.
 
 [![no dependencies](https://img.shields.io/badge/dependencies-0-success)](https://github.com/ShonjoyAZ/portfolio-site)
 [![build step](https://img.shields.io/badge/build_step-none-blue)](https://github.com/ShonjoyAZ/portfolio-site)
@@ -21,13 +21,13 @@ filesystem, so a rename cannot silently break the site.
 
 ## Features
 
-- **Semantic HTML** — one `<h1>` per page, landmark elements, `<time>` for dates, skip-to-content link.
-- **Dark mode** — follows `prefers-color-scheme` and can be overridden by a toggle that persists in `localStorage`.
-- **Filterable project index** — tag chips plus free-text search, state mirrored into the URL (`?tag=python&q=queue`).
-- **Reveal animations** — `IntersectionObserver` only, disabled entirely under `prefers-reduced-motion`.
-- **Visible focus** — 2px `:focus-visible` outline on every interactive element, 68ch measure for prose.
-- **Link checker** — Python standard library crawler; exits non-zero when something is missing.
-- **No build, no watcher, no `node_modules`** — edit a file, refresh the browser.
+- **Semantic HTML** - one `<h1>` per page, landmark elements, `<time>` for dates, skip-to-content link.
+- **Dark mode** - follows `prefers-color-scheme` and can be overridden by a toggle that persists in `localStorage`.
+- **Filterable project index** - tag chips plus free-text search, state mirrored into the URL (`?tag=python&q=queue`).
+- **Reveal animations** - `IntersectionObserver` only, disabled entirely under `prefers-reduced-motion`.
+- **Visible focus** - 2px `:focus-visible` outline on every interactive element, 68ch measure for prose.
+- **Link checker** - Python standard library crawler; exits non-zero when something is missing.
+- **No build, no watcher, no `node_modules`** - edit a file, refresh the browser.
 
 ## Structure
 
@@ -74,7 +74,7 @@ internal checked: 26
 external skipped: 11
 broken:           0
 
-result: OK — no broken internal links
+result: OK - no broken internal links
 ```
 
 Add `--verbose` for a per-file breakdown, or `--root DIR` to check a different
@@ -116,7 +116,7 @@ Rules the file relies on:
 - `tags` are lowercase; the chips are generated from the union of all tags.
 - `repo` is required, `demo` may be an empty string.
 - `year` is a number and is used to sort newest first.
-- Descriptions are plain text, not HTML — they are inserted with `textContent`.
+- Descriptions are plain text, not HTML - they are inserted with `textContent`.
 
 The three featured cards on `index.html` are written in HTML on purpose: the
 landing page should render its most important content without executing
@@ -140,4 +140,4 @@ JavaScript.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Shonjoy.
+MIT - see [LICENSE](LICENSE). Copyright (c) 2026 Shonjoy.

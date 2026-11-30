@@ -1,5 +1,5 @@
 /*
- * projects.js — the single source of truth for the project list.
+ * projects.js - the single source of truth for the project list.
  *
  * Add or edit an entry in PROJECTS and both the projects page and its tag
  * filters update themselves. Fields:

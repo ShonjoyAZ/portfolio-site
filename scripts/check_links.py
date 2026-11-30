@@ -280,7 +280,7 @@ def main(argv: list[str] | None = None) -> int:
         print("\nresult: FAIL")
         return 1
 
-    print("\nresult: OK — no broken internal links")
+    print("\nresult: OK - no broken internal links")
     return 0
 
 

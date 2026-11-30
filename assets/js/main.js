@@ -1,5 +1,5 @@
 /*
- * main.js — progressive enhancement for the static site.
+ * main.js - progressive enhancement for the static site.
  *
  * Everything here is optional: without JavaScript the pages still render,
  * every link still works, and the project list falls back to the noscript
