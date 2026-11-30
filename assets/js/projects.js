@@ -13,6 +13,60 @@
  */
 const PROJECTS = [
   {
+    title: "rtk-log",
+    description:
+      "Audits an RTK correction stream: RTCM3 framing with CRC-24Q, message mix, gaps, constellation coverage, and alerts when the base station coordinates never arrive.",
+    tags: ["python", "gnss", "analytics"],
+    repo: "https://github.com/ShonjoyAZ/rtk-log",
+    demo: "",
+    year: 2026
+  },
+  {
+    title: "fleet-health",
+    description:
+      "Health-checks a fleet of Linux and Windows field devices from an inventory plus telemetry snapshots: heartbeat staleness, clock drift, disk pressure, agent version skew.",
+    tags: ["python", "linux", "iot"],
+    repo: "https://github.com/ShonjoyAZ/fleet-health",
+    demo: "",
+    year: 2025
+  },
+  {
+    title: "camwatch",
+    description:
+      "Reads machine-vision logs and reports camera stream health: measured frame rate against nominal, jitter, dropped frames, exposure clipping and reconnect churn.",
+    tags: ["python", "machine-vision", "observability"],
+    repo: "https://github.com/ShonjoyAZ/camwatch",
+    demo: "",
+    year: 2024
+  },
+  {
+    title: "haul-cycle",
+    description:
+      "Turns haul-truck telemetry into cycle times, queue time and utilisation, with per-truck comparison and IQR outlier detection. Fleet reporting without the vendor platform.",
+    tags: ["python", "mining", "analytics"],
+    repo: "https://github.com/ShonjoyAZ/haul-cycle",
+    demo: "",
+    year: 2024
+  },
+  {
+    title: "tagstream",
+    description:
+      "RFID reader data toolkit: decodes SGTIN-96, SGTIN-198 and SSCC-96 EPCs, de-duplicates flapping reads per antenna, and measures inventory accuracy against an expected list.",
+    tags: ["python", "rfid", "data"],
+    repo: "https://github.com/ShonjoyAZ/tagstream",
+    demo: "",
+    year: 2023
+  },
+  {
+    title: "nmea-toolkit",
+    description:
+      "Audits a GNSS receiver log: NMEA 0183 parsing and checksums, DOP to accuracy estimates, fix quality scoring, satellite visibility and track analysis.",
+    tags: ["python", "gnss", "cli"],
+    repo: "https://github.com/ShonjoyAZ/nmea-toolkit",
+    demo: "",
+    year: 2023
+  },
+  {
     title: "taskapi",
     description:
       "Zero-dependency REST API on the Node standard library: file-backed store, rate limiting, ETags and a real node:test suite. Ships with an OpenAPI 3.1 spec.",
