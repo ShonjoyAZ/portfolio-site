@@ -16,7 +16,7 @@ const PROJECTS = [
     title: "taskapi",
     description:
       "Zero-dependency REST API on the Node standard library: file-backed store, rate limiting, ETags and a real node:test suite. Ships with an OpenAPI 3.1 spec.",
-    tags: ["javascript", "backend", "rest"],
+    tags: ["javascript", "api", "rest"],
     repo: "https://github.com/ShonjoyAZ/taskapi",
     demo: "",
     year: 2025

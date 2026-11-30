@@ -4,6 +4,12 @@ All notable changes to this site are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [unreleased] - 2026-11-30
+
+- Replace the placeholder copy with real background, roles, skills and certifications
+- Update page titles, meta and Open Graph descriptions
+- Swap the fake email for GitHub as the contact route
+
 ## [1.0.0] - 2026-11-30
 
 ### Added
